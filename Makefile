@@ -207,4 +207,11 @@ install-man:
 	  "man/$(_PROJECT).1.rst" \
 	  "$(MAN_DIR)/man1/$(_PROJECT).1"
 
-.PHONY: check build-docs build-man build-npm install install-man install-npm install-scripts publish-npm shellcheck
+uninstall-scripts:
+
+	rm \
+	  -rf \
+	  "$(LIB_DIR)" \
+	  "$(NODE_DIR)"
+
+.PHONY: check build-docs build-man build-npm install install-man install-npm install-scripts publish-npm shellcheck uninstall-scripts
