@@ -155,12 +155,12 @@ install-scripts:
 	          "$(NODE_DIR)")"; \
 	  ln \
 	    -s \
-	    "$(LIB_DIR) \
-	    "$(NODE_DIR)" \
+	    "$(LIB_DIR)" \
+	    "$(NODE_DIR)" || \
 	    true; \
 	  ln \
 	    -s \
-	    "$(NODE_DIR)" \
+	    "$(LIB_DIR)" \
 	    "$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
 	    true; \
 	elif [[ "$(_NPM)" == "true" ]]; then \
