@@ -136,7 +136,7 @@ install-scripts:
 
 	if [[ "$(_NPM)" == "false" ]]; then \
 	  $(_INSTALL_DIR) \
-	    "$(LIB_DIR)/nodejs"; \
+	    "$(LIB_DIR)"; \
 	  cp \
 	    -r \
 	    $$(printf \
@@ -146,25 +146,36 @@ install-scripts:
 	              jq \
 	                --raw-output \
 	                '.files[]')) \
-	    "$(LIB_DIR)/nodejs"; \
+	    "$(LIB_DIR)"; \
 	  rm \
-	    -r \
+	    -rf \
             "$(NODE_DIR)"; \
+	  $(_INSTALL_DIR) \
+	    "$$(dirname \
+	          "$(NODE_DIR)")"; \
 	  ln \
 	    -s \
-	    "$(PREFIX)/lib/$(_PROJECT)/nodejs" \
-	    "$(NODE_DIR)"; \
+	    "$(LIB_DIR) \
+	    "$(NODE_DIR)" \
+	    true; \
 	  ln \
 	    -s \
-	    "$(PREFIX)/lib/$(_PROJECT)/nodejs" \
-	    "$(NODE_DIR)"; \
+	    "$(NODE_DIR)" \
+	    "$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
+	    true; \
 	elif [[ "$(_NPM)" == "true" ]]; then \
 	  make \
 	    install-npm; \
 	  ln \
 	   -s \
-	   "$(PREFIX)/lib/node_modules/$(_PROJECT_NPM)" \
-	   "$(LIB_DIR)"; \
+	   "$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)" \
+	   "$(LIB_DIR)" || \
+	   true; \
+	  ln \
+	    -s \
+	    "$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)" \
+	    "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
+	  true; \
 	fi
 
 install-npm:
@@ -221,6 +232,8 @@ uninstall-scripts:
 	rm \
 	  -rf \
 	  "$(LIB_DIR)" \
-	  "$(NODE_DIR)"
+	  "$(NODE_DIR)" \
+	  "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
+	true
 
 .PHONY: check build-docs build-man build-npm install install-man install-npm install-scripts publish-npm shellcheck uninstall-scripts
