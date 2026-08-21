@@ -151,7 +151,7 @@ install-scripts:
 	    -r \
             "$(DESTDIR)$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)"; \
 	  $(_INSTALL_DIR) \
-	    $(NODE_DIR)
+	    $(NODE_DIR); \
 	  ln \
 	    -s \
 	    "$(PREFIX)/lib/lib$(_PROJECT)/nodejs" \
@@ -209,4 +209,4 @@ install-man:
 	  "man/$(_PROJECT).1.rst" \
 	  "$(MAN_DIR)/man1/$(_PROJECT).1"
 
-.PHONY: check build-docs build-man build-npm install install-man install-npm publish-npm shellcheck
+.PHONY: check build-docs build-man build-npm install install-man install-npm install-scripts publish-npm shellcheck
