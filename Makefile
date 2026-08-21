@@ -34,7 +34,7 @@ USR_DIR=$(DESTDIR)$(PREFIX)
 BIN_DIR=$(DESTDIR)$(PREFIX)/bin
 LIB_DIR=$(DESTDIR)$(PREFIX)/lib/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
-NODE_DIR=$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)
+NODE_DIR=$(DESTDIR)$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)
 BUILD_NPM_DIR=build
 
 _INSTALL_FILE=\
@@ -154,6 +154,10 @@ install-scripts:
 	    -s \
 	    "$(PREFIX)/lib/$(_PROJECT)/nodejs" \
 	    "$(NODE_DIR)"; \
+	  ln \
+	    -s \
+	    "$(PREFIX)/lib/$(_PROJECT)/nodejs" \
+	    "$(NODE_DIR)"; \
 	elif [[ "$(_NPM)" == "true" ]]; then \
 	  make \
 	    install-npm; \
@@ -183,8 +187,13 @@ install-npm:
 	  "$(DESTDIR)$(PREFIX)/lib"; \
 	ln \
 	  -s \
-	  "$(NODE_DIR)" \
+	  "$(PREFIX)/lib/node_modules/$(_NAMESPACE)/$(_MODULE)" \
 	  "$(LIB_DIR)" || \
+	true
+	ln \
+	  -s \
+	  "$(PREFIX)/lib/node_modules/$(_NAMESPACE)/$(_MODULE)" \
+	  "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
 	true
 
 publish-npm:
