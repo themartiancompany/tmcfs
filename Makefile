@@ -26,13 +26,15 @@
 
 PREFIX ?= /usr/local
 _NAMESPACE=themartiancompany
-_PROJECT=tmcfs
+_MODULE=fs
+_PROJECT=tmc$(_MODULE)
+_PROJECT_NPM=$(_NAMESPACE)-$(_MODULE)
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 USR_DIR=$(DESTDIR)$(PREFIX)
 BIN_DIR=$(DESTDIR)$(PREFIX)/bin
 LIB_DIR=$(DESTDIR)$(PREFIX)/lib/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
-NODE_DIR=$(PREFIX)/lib/node_modules/$(_PROJECT)
+NODE_DIR=$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)
 BUILD_NPM_DIR=build
 
 _INSTALL_FILE=\
@@ -56,8 +58,8 @@ NPM_FILES=\
   "AUTHORS.rst" \
   "dist" \
   "eslint.config.mjs" \
-  "fs" \
-  "fs-worker.webpack.config.cjs" \
+  "$(_MODULE)" \
+  "$(_MODULE)-worker.webpack.config.cjs" \
   "package.json" \
   "webpack.config.cjs"
 SCRIPT_FILES=\
@@ -124,11 +126,44 @@ build-npm:
 	npm \
 	  pack; \
 	mv \
-	  "$(_NAMESPACE)-fs-$${_version}.tgz" \
+	  "$(_PROJECT_NPM)-$${_version}.tgz" \
 	  ".."
 	# rm \
 	#   -rf \
 	#   "build/node_modules";
+
+install-scripts:
+
+	if [[ "$(_NPM)" == "false" ]]; then \
+	  $(_INSTALL_DIR) \
+	    "$(LIB_DIR)/nodejs"; \
+	  cp \
+	    -r \
+	    $$(printf \
+	         "$${PWD}/%s " \
+	         $$(cat \
+	              "$${PWD}/package.json" | \
+	              jq \
+	                --raw-output \
+	                '.files[]')) \
+	    "$(LIB_DIR)/nodejs"; \
+	  rm \
+	    -r \
+            "$(DESTDIR)$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)"; \
+	  $(_INSTALL_DIR) \
+	    $(NODE_DIR)
+	  ln \
+	    -s \
+	    "$(PREFIX)/lib/lib$(_PROJECT)/nodejs" \
+	    "$(NODE_DIR)"; \
+	elif [[ "$(_NPM)" == "true" ]]; then \
+	  make \
+	    install-npm; \
+	  ln \
+	   -s \
+	   "$(PREFIX)/lib/node_modules/$(_PROJECT_NPM)" \
+	   "$(LIB_DIR)"; \
+	fi
 
 install-npm:
 
