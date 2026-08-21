@@ -149,12 +149,10 @@ install-scripts:
 	    "$(LIB_DIR)/nodejs"; \
 	  rm \
 	    -r \
-            "$(DESTDIR)$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)"; \
-	  $(_INSTALL_DIR) \
-	    $(NODE_DIR); \
+            "$(NODE_DIR)"; \
 	  ln \
 	    -s \
-	    "$(PREFIX)/lib/lib$(_PROJECT)/nodejs" \
+	    "$(PREFIX)/lib/$(_PROJECT)/nodejs" \
 	    "$(NODE_DIR)"; \
 	elif [[ "$(_NPM)" == "true" ]]; then \
 	  make \
