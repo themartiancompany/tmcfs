@@ -37,6 +37,12 @@ MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
 NODE_DIR=$(DESTDIR)$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)
 BUILD_NPM_DIR=build
 
+_MAKE_EXE=\
+  chmod \
+    755
+_MAKE_LINK=\
+  ln \
+    -s
 _INSTALL_FILE=\
   install \
     -vDm644
@@ -153,26 +159,22 @@ install-scripts:
 	  $(_INSTALL_DIR) \
 	    "$$(dirname \
 	          "$(NODE_DIR)")"; \
-	  ln \
-	    -s \
+	  $(_MAKE_LINK) \
 	    "$(LIB_DIR)" \
 	    "$(NODE_DIR)" || \
 	    true; \
-	  ln \
-	    -s \
+	  $(_MAKE_LINK) \
 	    "$(LIB_DIR)" \
 	    "$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
 	    true; \
 	elif [[ "$(_NPM)" == "true" ]]; then \
 	  make \
 	    install-npm; \
-	  ln \
-	   -s \
+	  $(_MAKE_LINK) \
 	   "$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)" \
 	   "$(LIB_DIR)" || \
 	   true; \
-	  ln \
-	    -s \
+	  $(_MAKE_LINK) \
 	    "$(PREFIX)/lib/node_modules/@$(_NAMESPACE)/$(_MODULE)" \
 	    "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
 	  true; \
@@ -196,13 +198,11 @@ install-npm:
 	    "$(_NAMESPACE)-fs-$${_version}.tgz"; \
 	$(_INSTALL_DIR) \
 	  "$(DESTDIR)$(PREFIX)/lib"; \
-	ln \
-	  -s \
+	$(_MAKE_LINK) \
 	  "$(PREFIX)/lib/node_modules/$(_NAMESPACE)/$(_MODULE)" \
 	  "$(LIB_DIR)" || \
 	true
-	ln \
-	  -s \
+	$(_MAKE_LINK) \
 	  "$(PREFIX)/lib/node_modules/$(_NAMESPACE)/$(_MODULE)" \
 	  "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
 	true
