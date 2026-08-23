@@ -72,20 +72,25 @@ SCRIPT_FILES=\
   $(wildcard \
       $(_PROJECT)/*)
 
-all: build-man build-npm
+all: build-npm
 
-check: shellcheck
+build:
 
-shellcheck:
-
-	shellcheck \
-	  -s \
-	    "bash" \
-	  $(SCRIPT_FILES)
-
-install: install-man install-npm
-
-publish: publish-npm
+	if [[ "$(_NPM)" == "false" ]]; then \
+	  make \
+	    build-webpack; \
+	elif [[ "$(_NPM)" == "true" ]]; then \
+	  make \
+	    build-npm; \
+	else \
+	  echo \
+	   "Invalid value for '$(_NPM)'." \
+	   1>&2; \
+	   exit \
+	     1; \
+	fi
+	make \
+	  build-man
 
 build-man:
 
@@ -137,6 +142,19 @@ build-npm:
 	# rm \
 	#   -rf \
 	#   "build/node_modules";
+
+check: shellcheck
+
+shellcheck:
+
+	shellcheck \
+	  -s \
+	    "bash" \
+	  $(SCRIPT_FILES)
+
+install: install-man install-npm
+
+publish: publish-npm
 
 install-scripts:
 
@@ -236,4 +254,4 @@ uninstall-scripts:
 	  "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
 	true
 
-.PHONY: check build-docs build-man build-npm install install-man install-npm install-scripts publish-npm shellcheck uninstall-scripts
+.PHONY: check build build-docs build-man build-npm install install-man install-npm install-scripts publish-npm shellcheck uninstall-scripts

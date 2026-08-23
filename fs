@@ -24,13 +24,13 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-function
+async function
   _opfs_module_get() {
     let
       _fs;
     try {
       _fs =
-        require(
+        await import(
           "opfs");
     }
     catch(
@@ -58,7 +58,7 @@ function
     return _fs;
 }
 
-function
+async function
   _fs_module_auto_detect() {
     let
       _fs;
@@ -66,7 +66,7 @@ function
          ( typeof global !== 'undefined' && global.global === global ) &&
          typeof __webpack_require__ !== 'function' ) {
       _fs =
-        require(
+        await import(
           "node:fs");
       _fs[
         "fsWorkerStart"] =
@@ -75,28 +75,29 @@ function
     }
     else {
       _fs =
-        _opfs_module_get();
+        await _opfs_module_get();
     }
     return _fs;
 }
 
-function
+async function
   _fs_module_get(
     _module_name) {
     let
       _fs;
     if ( _module_name == "" ||
-         typeof _module_name === 'undefined' ) {
+         typeof(
+           _module_name) === 'undefined' ) {
       _fs =
-        _fs_module_auto_detect();
+        await _fs_module_auto_detect();
     }
     else if ( _module_name == 'opfs' ) {
       _fs =
-        _opfs_module_auto_detect();
+        await _opfs_module_auto_detect();
     }
     else if ( _module_name == 'fs' ) {
       _fs =
-        require(
+        await import(
           "node:fs");
       _fs[
         "fsWorkerStart"] =
@@ -139,13 +140,13 @@ function
   return _fs_worker_start_fun;
 }
 
-function
+async function
   _is_dir_sync_get(
     _fs_module) {
   if ( typeof(
        _fs_module) === "undefined" ) {
     _fs_module =
-      _fs_module_auto_detect();
+      await _fs_module_auto_detect();
   }
   const
     _is_dir_sync =
@@ -165,18 +166,30 @@ function
 
 const
   _fs =
-    _fs_module_auto_detect();
+    await _fs_module_auto_detect();
 
 _fs[
   "isDirSync"] =
-  _is_dir_sync_get(
+  await _is_dir_sync_get(
     _fs);
 _fs[
   "isDir"] =
   _fs[
     "isDirSync"];
 
-module.exports =
-  _fs;
-module.exports.getModule =
-  _fs_module_get;
+export default _fs;
+
+const
+  getModule =
+    _fs_module_get;
+
+export {
+  getModule
+};
+
+// Common Javascript exports
+
+// module.exports =
+//   _fs;
+// module.exports.getModule =
+//   _fs_module_get;
