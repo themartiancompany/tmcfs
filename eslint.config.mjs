@@ -34,7 +34,8 @@ const
   _ignores = [
     "build/**",
     "dist/**",
-    "**/fs-worker.js",
+    `**/${_project}-worker.js`,
+    `**/*.${_project}-worker.js`,
     `**/${_project}.js`,
     `**/*.${_project}.js`,
     "eslint.config.js"
@@ -49,7 +50,7 @@ export default defineConfig([
          "error" },
    files:
      [ "**/*.{js,mjs,cjs}",
-       `${_project}/*` ],
+       `**/${_project}` ],
    plugins:
      { js },
    extends:

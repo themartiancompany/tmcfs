@@ -93,7 +93,7 @@ async function
     }
     else if ( _module_name == 'opfs' ) {
       _fs =
-        await _opfs_module_auto_detect();
+        await _opfs_module_get();
     }
     else if ( _module_name == 'fs' ) {
       _fs =
@@ -108,14 +108,15 @@ async function
       const
         _msg =
           "Unknown file system module " +
-          `'${_module_name}'.`.
+          `'${_module_name}'.`;
       const
-        _error =
-        { "msg":
-            _msg };
+        _error = {
+          "msg":
+            _msg
+	};
       console.error(
         _msg);
-      throw _error
+      throw _error;
     }
     return _fs;
 }
@@ -160,7 +161,7 @@ async function
           _is_dir =
             ! _file_info.isFile();
         return _is_dir;
-      }
+      };
   return _is_dir_sync;
 }
 
