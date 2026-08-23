@@ -29,9 +29,12 @@ async function
     let
       _fs;
     try {
+      const
+        _fs_module =
+          await import(
+            "opfs");
       _fs =
-        await import(
-          "opfs");
+        _fs_module.default;
     }
     catch(
       _error) {
@@ -65,9 +68,12 @@ async function
     if ( typeof window === 'undefined' &&
          ( typeof global !== 'undefined' && global.global === global ) &&
          typeof __webpack_require__ !== 'function' ) {
+      const
+        _fs_module =
+          await import(
+            "node:fs");
       _fs =
-        await import(
-          "node:fs");
+        _fs_module.default;
       _fs[
         "fsWorkerStart"] =
         _fs_worker_start_get(
@@ -96,9 +102,12 @@ async function
         await _opfs_module_get();
     }
     else if ( _module_name == 'fs' ) {
+      const
+        _fs_module =
+          await import(
+            "node:fs");
       _fs =
-        await import(
-          "node:fs");
+        _fs_module.default;
       _fs[
         "fsWorkerStart"] =
         _fs_worker_start_get(

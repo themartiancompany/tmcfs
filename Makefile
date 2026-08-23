@@ -143,6 +143,52 @@ build-npm:
 	#   -rf \
 	#   "build/node_modules";
 
+build-webpack:
+
+	cp \
+	  -r \
+	  "$(_MODULE)" \
+	  "dist" \
+	  "fs-worker.webpack.config.cjs" \
+	  "webpack.config.cjs" \
+	  "build"
+	_webpack=( \
+	  "$$(command \
+	        -v \
+	        "webpack")"; \
+	if [[ "${_webpack}" == "" ]]; then \
+	  _webpack=(
+	    npx
+	      webpack); \
+	fi; \
+	cd \
+	  "build"; \
+	if [[ ! -e "fs-worker.js" ]]; then \
+          "${_webpack[@]}" \
+	    --mode \
+	      'production' \
+	    --config \
+	    'fs-worker.webpack.config.cjs' \
+	    --stats-error-details; \
+	fi; \
+	cp \
+	  'fs-worker.js' \
+	  'dist/$(_MODULE)/fs-worker.js'; \
+	cp \
+	  'fs-worker.js' \
+	  'dist/$(_MODULE)/fs-worker.js'; \
+	if [[ ! -e "$(_MODULE).js" ]]; then \
+          "${_webpack[@]}" \
+	    --mode \
+	      'production' \
+	    --config \
+	      'webpack.config.cjs' \
+	    --stats-error-details; \
+	fi; \
+	cp \
+	  "$(_MODULE).js" \
+	  "dist/$(_MODULE)/$(_MODULE).js"
+
 check: shellcheck
 
 shellcheck:
