@@ -294,7 +294,7 @@ install-man:
 uninstall-scripts:
 
 	rm \
-	  -rf \
+	  -vrf \
 	  "$(LIB_DIR)" \
 	  "$(NODE_DIR)" \
 	  "$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT)" || \
