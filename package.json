@@ -4,7 +4,7 @@
   "description":
     "Platform-independent File System ('fs') module.",
   "version":
-    "0.0.22",
+    "0.0.25",
   "homepage":
     "https://github.com/themartiancompany/tmcfs",
   "license":
@@ -86,7 +86,7 @@
     "opfs":
       "npm:@themartiancompany/opfs@^2.0.20",
     "safely-serve":
-      "^0.0.14",
+      "^0.0.21",
     "web-worker":
       "^1.5.0",
     "webpack":
