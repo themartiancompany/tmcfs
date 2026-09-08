@@ -162,13 +162,29 @@ async function
     _is_dir_sync =
       function(
         _path) {
-        const
+        let
+          _file_info,
+          _is_dir;
+        try {
           _file_info =
             _fs_module.statSync(
               _path);
-        const
+          console.log(
+            _file_info);
           _is_dir =
             ! _file_info.isFile();
+	}
+        catch(
+          _error) {
+          const
+            _code =
+              _error[
+                "code"];
+          if ( _code == "ENOENT" ) {
+            _is_dir =
+              false;
+	  }
+	}
         return _is_dir;
       };
   return _is_dir_sync;
