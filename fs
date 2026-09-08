@@ -169,8 +169,6 @@ async function
           _file_info =
             _fs_module.statSync(
               _path);
-          console.log(
-            _file_info);
           _is_dir =
             ! _file_info.isFile();
 	}
