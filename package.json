@@ -4,7 +4,7 @@
   "description":
     "Platform-independent File System ('fs') module.",
   "version":
-    "0.0.27",
+    "0.0.28",
   "homepage":
     "https://github.com/themartiancompany/tmcfs",
   "license":
@@ -75,8 +75,10 @@
   "devDependencies": {
     "brace-expansion":
       "^5.0.9",
+    "compression":
+      "^1.8.2",
     "eslint":
-      "^10.9.0",
+      "^10.14.0",
     "@eslint/js":
       "^10.0.1",
     "fast-uri":
@@ -84,7 +86,7 @@
     "globals":
       "^17.3.0",
     "opfs":
-      "npm:@themartiancompany/opfs@^2.0.21",
+      "npm:@themartiancompany/opfs@^2.0.24",
     "safely-serve":
       "^0.0.21",
     "web-worker":
@@ -101,6 +103,8 @@
       "npm:@themartiancompany/opfs@^2.0.21"
   },
   "overrides": {
+    "compression":
+      "^1.8.2",
     "fs":
       "node:fs"
   },
