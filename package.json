@@ -81,8 +81,6 @@
       "^10.14.0",
     "@eslint/js":
       "^10.0.1",
-    "fast-uri":
-      "^4.1.2",
     "globals":
       "^17.3.0",
     "minimatch":
@@ -108,7 +106,7 @@
     "compression":
       "^1.8.2",
     "fs":
-      "node:fs"
+      "node:fs",
     "minimatch":
       "^11.0.4"
   },
