@@ -85,10 +85,12 @@
       "^4.1.2",
     "globals":
       "^17.3.0",
+    "minimatch":
+      "^11.0.4",
     "opfs":
       "npm:@themartiancompany/opfs@^2.0.24",
     "safely-serve":
-      "^0.0.21",
+      "^0.0.25",
     "web-worker":
       "^1.5.0",
     "webpack":
@@ -107,6 +109,8 @@
       "^1.8.2",
     "fs":
       "node:fs"
+    "minimatch":
+      "^11.0.4"
   },
   "scripts":
     { "build":
