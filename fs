@@ -91,9 +91,12 @@ async function
     _module_name) {
     let
       _fs;
+    const
+      _module_name_type =
+        typeof(
+          _module_name);
     if ( _module_name == "" ||
-         typeof(
-           _module_name) === 'undefined' ) {
+         _module_name_type === 'undefined' ) {
       _fs =
         await _fs_module_auto_detect();
     }
@@ -153,8 +156,11 @@ function
 async function
   _is_dir_sync_get(
     _fs_module) {
-  if ( typeof(
-       _fs_module) === "undefined" ) {
+  const
+    _fs_module_type =
+      typeof(
+        _fs_module);
+  if ( _fs_module_type === "undefined" ) {
     _fs_module =
       await _fs_module_auto_detect();
   }
